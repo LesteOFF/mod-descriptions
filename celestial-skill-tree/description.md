@@ -1,97 +1,114 @@
-![Celestial Skill Tree Banner](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/banner.png)
+<p align="center"><img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/banner.png" alt="Celestial Skill Tree: your skills, written in the stars"></p>
 
-**Celestial Skill Tree** is a mod that transforms your progression into a map of the night sky. Each class is a constellation, each skill is a star, and the entire tree is generated based on your specific world—meaning no two worlds will ever have the same tree!
+<p align="center">
+<img src="https://img.shields.io/badge/NeoForge-1.21.1-f4d05c?style=for-the-badge&labelColor=14141f" alt="NeoForge 1.21.1">
+<img src="https://img.shields.io/badge/Forge-1.20.1-f4d05c?style=for-the-badge&labelColor=14141f" alt="Forge 1.20.1">
+<img src="https://img.shields.io/badge/Needed_on-client_%2B_server-6fc7dd?style=for-the-badge&labelColor=14141f" alt="Needed on client and server">
+</p>
+
+**Celestial Skill Tree** turns your progression into a map of the night sky. Each class is a constellation, each skill is a star, and the tree is drawn from your world's seed, so a new world gets a new sky.
 
 Spend your experience on skill points, plan a route across the stars, and build the character you want.
 
+## ![The star chart](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-chart.png)
+
+Press **O** to open the chart. Pick a starting star and grow outward: every skill has to connect to one you already own. You can plan a whole route, undo and redo, and nothing is spent until you press **Confirm**.
+
+![The whole star chart of one world, with six arms of skills around a center](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/star-chart.png)
+
+- Up to 100 skills per class, and some have up to 5 ranks
+- Skill points come from the XP you already collect
+- Search, filters and a character sheet that adds up every bonus
+
+## ![Classes](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-classes.png)
+
+Six classes come with the mod. The **Mage** joins them when Iron's Spells 'n Spellbooks, Ars Nouveau or Malum is installed.
+
+![Duelist, Guardian, Arcanist, Marksman, Artificer, Berserker and Mage](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/classes.png)
+
+## ![Strange stars](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-stars.png)
+
+**Keystones** sit at the tip of each class and trade a big advantage for a drawback. Thousand Cuts lands critical hits far more often, but each one is weaker. Some keystones come in **exclusive pairs**: take one and the other is locked.
+
+![The Thousand Cuts keystone and its tooltip](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/keystones.png)
+
+A **black hole** makes the skills you own around it stronger and seals the ones you don't. **Astral gates** link opposite sides of the chart.
+
+![A black hole on the left and an astral gate on the right](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/strange-stars.png)
+
+## ![The living sky](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-sky.png)
+
+![A falling star at night and the moon covering the sun during an eclipse](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/living-sky.png)
+
+- **Falling stars** cross the sky at night and leave a Star Fragment where they land. A fragment is worth one skill point.
+- **Star showers** fill a whole night with them, about once every 12 days.
+- **Eclipses** come about every 20 days. Monsters walk in daylight and the undead don't burn, but you can reset your tree for free until it ends.
+- **Constellated monsters** carry a small constellation of their own. They are tougher than usual and drop a Star Fragment when a player kills them.
+
+Fragments also come from your first kill of each boss, structure chests and night fishing.
+
+## ![Birth signs](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-signs.png)
+
+On your first login the sky picks one of 12 birth signs for you. Its bonus is small, but you keep it forever, even after a reset.
+
+![The birth chart with its twelve signs](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/birth-signs.png)
+
+## ![The shared constellation](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-community.png)
+
+The whole server donates XP to light ten stars, and each one gives a bonus to everyone. The Forge and the Hunt are rivals, and so are the Bulwark and the Mirage. Light one and the other closes for good.
+
+![The shared constellation with three stars lit and the Hunt closed](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/community.png)
+
+The server remembers who donated, and the top patron wears a golden ✦ in the player list.
+
+## ![Getting started](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-start.png)
+
+1. Press **O** (rebindable) and choose your first class. The starting star is free.
+2. Buy skill points with your XP.
+3. Click the skills you want and press **Confirm**.
+4. Press **H** inside the chart for the list of controls.
+
+To change your mind later, craft an **Orb of Reconfiguration** or wait for an eclipse.
+
+## ![Plays well with](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-compat.png)
+
+No other mod is required. These work with it when they are installed:
+
+| | 1.21.1 and 1.20.1 | Only on 1.21.1 |
+|---|---|---|
+| **Magic** | Iron's Spells 'n Spellbooks, Ars Nouveau, Malum, Occultism | Astral Sorcery, Forbidden & Arcanus |
+| **Combat** | Better Combat, Scorched Guns 2, ParCool!, MmmMmmMmmMmm | |
+| **Gear** | Apotheosis, Apothic Attributes, Pufferfish's Attributes, Curios, Relics, Reliquary, Curse of Pandora, Enigmatic Legacy (Enigmatic Legacy+ on 1.21.1) | Iron's Gems 'n Jewelry |
+| **Monsters** | Champions, L2Hostility, Mowzie's Mobs, Better Mob Combat Reimagined, Ice and Fire | |
+| **World** | | Supplementaries, No Man's Land, Cirrus |
+| **Tech and scripting** | Create, KubeJS | |
+| **Interface** | JEI, Jade, Legendary Tabs | |
+
+| | What changes on 1.20.1 |
+|---|---|
+| **Apotheosis** | Celestial keystone affixes roll as regular stat affixes. |
+| **L2 Damage Tracker** | The Oak birth sign gives -5% damage taken. |
+| **Stats sheet** | Percentage attributes from other mods show up as plain numbers. |
+| **Config screen** | Install [Configured](https://www.curseforge.com/minecraft/mc-mods/configured) to open it from the mod list, or edit `config/celestialskilltree-client.toml` by hand. |
+
+## ![FAQ](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-faq.png)
+
+**Can I use this mod in my modpack?**
+Yes! Just keep the credit and don't reupload the jar.
+
+**Which versions and loaders?**
+NeoForge 1.21.1 and Forge 1.20.1. Fabric and other versions aren't planned.
+
+**Can I change the skills?**
+Yes. Classes, skills, keystones and rules are JSON files in a datapack. `/celestialskilltree validate` shows exactly which file and field is wrong.
+
+**Is it multiplayer friendly?**
+Yes. The server validates every purchase, and the server config controls prices, caps and every bonus.
+
 ---
 
-## Features
-
-- **6 classes**: Duelist, Guardian, Arcanist, Marksman, Artificer and Berserker
-- **A 7th class, the Mage**, when Iron's Spells 'n Spellbooks, Ars Nouveau or Malum is installed
-- **Up to 100 skills per class**, each with a real effect
-- **Keystones** that give a big advantage with a drawback
-- **Ranked skills** with up to 5 ranks
-- **A different tree in every world**, generated from the seed
-- **12 birth signs** with a small permanent bonus
-- **Falling stars, star showers and eclipses**
-- **Constellated monsters**
-- Fully data-driven, with KubeJS support
-- And much more!
-
-### - The Star Chart -
-
-Press **O** to open the chart. Buy points with your XP, pick a starting star and grow outward: every skill has to
-connect to one you already own. Nothing is applied until you press **Confirm**, so you can plan a whole route,
-undo and redo before spending anything.
-
-### - Strange Stars -
-
-Not every star is a simple bonus. **Gates** link opposite sides of the map, **black holes** make the skills around
-them stronger but seal the rest, and some keystones come in **exclusive pairs**: take one and the other is locked.
-
-### - The Living Sky -
-
-At night, **falling stars** cross the sky and leave a Star Fragment where they land, worth one skill point. Some
-nights bring a **star shower**. Some days the moon covers the sun for an **eclipse**: monsters walk in daylight,
-undead don't burn, but respecs are free until it ends.
-
-### - Constellated Monsters -
-
-Rarely, a monster spawns carrying a small constellation of its own. It is tougher than usual and drops a
-Star Fragment when a player kills it.
+If you want a server to play with friends, [**BisectHosting**](https://url-shortener.curseforge.com/pqCuk) rents modded Minecraft servers. Using this link supports the development of Celestial Skill Tree.
 
 ---
 
-## Getting Started
-
-Press **O** (rebindable) to open the star chart. Press **H** inside it for the list of controls.
-
-## Optional Compatibility
-
-- Apotheosis / Apothic Attributes
-- Pufferfish's Attributes
-- Iron's Spells 'n Spellbooks
-- Ars Nouveau
-- Malum
-- Better Combat
-- Curios
-- Occultism
-- Champions
-- Jade
-- KubeJS
-- Legendary Tabs (a tab in the inventory opens the star chart)
-- And more!
-
----
-
-## FAQ
-
-**Q: Can I use this mod in my modpack?**
-A: Yes! Just keep the credit and don't reupload the jar.
-
-**Q: Fabric / Forge / older versions?**
-A: Not planned. NeoForge 1.21.1 only for now.
-
-**Q: Can I change the skills?**
-A: Yes. Classes, skills, keystones and rules are JSON files in a datapack. `/celestialskilltree validate` shows
-exactly which file and field is wrong.
-
-**Q: Is it multiplayer friendly?**
-A: Yes. The server validates every purchase, and the server config controls prices, caps and every bonus.
-
----
-
-## Need a Server?
-
-Want to explore the stars with friends? [**BisectHosting**](https://url-shortener.curseforge.com/pqCuk) has
-ready-to-go modded Minecraft servers, and using this link supports the development of Celestial Skill Tree.
-
----
-
-## Credits
-
-- Inspired by [Passive Skill Tree](https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree) by Daripher.
-- Eclipses, falling stars and star showers (and their sounds) are inspired by
-  [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) by Ellpeck (MIT) and its port Hyxcate.
+Inspired by [Passive Skill Tree](https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree) by Daripher. Eclipses, falling stars and star showers (and their sounds) are inspired by [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) by Ellpeck (MIT) and its port Hyxcate.
