@@ -34,24 +34,33 @@ Run them from the `scripts` folder. `<mod repo>` is the path to the
 | `python description_images.py <mod repo>` | Redraws the headers and framed pictures in `images/description` from the mod textures and the screenshots in `<mod repo>/run/screenshots` |
 | `python changelog_images.py <mod repo> <old commit> <old version> <new version>` | Draws `images/changelog`: a version header and old → new comparisons of the node frames and icons. The old textures come from `<old commit>` |
 | `python banner.py <tree screenshot>` | Dims the shot and lays `images/banner_title.png` over it |
+| `python gallery_images.py <mod repo>` | Replaces `images/gallery` with the ten captures listed in the script, after checking they all exist |
+| `python make_gif.py <frames folder> <out.gif>` | Turns a folder of PNG frames into a GIF of at most 8 MB (800 px wide, 20 fps; it drops to 15 fps, then 640 px, to fit). `--self-test` checks it |
 
-For the banner, run `./gradlew runClient -Pvisualqa -Pgallery` in the mod repository first; it writes
-`run/screenshots/gallery_banner_tree.png`, the tree without the HUD.
+The pictures come from three runs in the mod repository:
+
+| Command | What it captures |
+|---|---|
+| `./gradlew runClient -Pgallery -Pqa=tree` | The tree shots `run/screenshots/gallery_*.png` and the banner tree `gallery_banner_tree.png` |
+| `./gradlew runClient -Pmedia -Pshaders` | The world scenes `run/screenshots/media_*.png` and the GIF frames in `run/media/<name>/`, with Iris and Complementary Reimagined (put the shader zip in `run/shaderpacks` and `CLOUD_STYLE_DEFINE=0` in its `.txt` settings file) |
+| `./gradlew runClient -Pvisualqa -Pqa=sign,community` | The birth chart and shared constellation shots `run/screenshots/celestialskilltree_qa_ingame_*.png` |
+
+The GIFs in `images/description` are `chart-zoom`, `route-confirm`, `star-shower` and `eclipse-begins`, built from the
+frame folders `chart_zoom_out`, `route_confirm`, `star_shower` and `eclipse_begins`.
 
 ## Gallery
 
 | Image | Title | Description |
 |---|---|---|
 | `01-star-chart.png` | The Star Chart | Every class is a constellation and every skill a star. The whole chart comes from the world seed. |
-| `02-keystone-juggernaut.png` | Keystones | Strong effects with a drawback, at the tips of each class. |
-| `03-keystone-thousand-cuts.png` | Plan before you spend | Every skill shows its cost and what a click will do. |
-| `04-black-hole.png` | Black Holes | Boost the skills around them and seal the rest. |
-| `05-astral-gate.png` | Astral Gates | Portals that link opposite sides of the chart. |
-| `06-stats-panel.png` | Character Stats | Every bonus from the tree, the birth sign and conditional effects in one panel. |
-| `07-birth-chart.png` | Birth Chart | One of twelve signs on your first login, with a bonus that stays forever. |
-| `08-eclipse.png` | Eclipse | Monsters walk in daylight, but respecs are free until dusk. |
-| `09-legendary-tabs.png` | Legendary Tabs | With Legendary Tabs installed, a tab in the inventory opens the star chart. |
-| `10-jei-atlas.png` | JEI | Every item and block has a JEI page saying where it comes from and what it does. |
+| `02-star-shower.png` | Star Showers | About once every 12 days the sky fills with falling stars. |
+| `03-eclipse.png` | Eclipse | Monsters walk in daylight, but respecs are free until dusk. |
+| `04-route.png` | Plan before you spend | Mark a route, see its price, and watch it light up on Confirm. |
+| `05-constellated.png` | Constellated Monsters | Tougher monsters that drop a Star Fragment. |
+| `06-keystone.png` | Keystones | Strong effects with a drawback, at the tips of each class. |
+| `07-black-hole.png` | Black Holes | Boost the skills around them and seal the rest. |
+| `08-stats-panel.png` | Character Stats | Every bonus from the tree, the birth sign and conditional effects in one panel. |
+| `09-birth-chart.png` | Birth Chart | One of twelve signs on your first login, with a bonus that stays forever. |
+| `10-community.png` | The Shared Constellation | The whole server lights ten stars together. |
 
-The screenshots are captured by `./gradlew runClient -Pvisualqa -Pgallery` in the mod repository (saved in
-`run/screenshots/gallery_*.png`).
+`python gallery_images.py <mod repo>` copies them from the captures listed under Scripts.

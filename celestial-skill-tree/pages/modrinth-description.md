@@ -12,11 +12,13 @@ Spend your experience on skill points, plan a route across the stars, and build 
 
 Press **O** to open the chart. Pick a starting star and grow outward: every skill has to connect to one you already own. You can plan a whole route, undo and redo, and nothing is spent until you press **Confirm**.
 
-![The whole star chart of one world, with six arms of skills around a center](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/star-chart.png)
+![The chart opening on the starting star and zooming out to the whole constellation](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/chart-zoom.gif)
 
 - Up to 100 skills per class, and some have up to 5 ranks
 - Skill points come from the XP you already collect
 - Search, filters and a character sheet that adds up every bonus
+
+![A marked route turning from blue to gold when it is confirmed](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/route-confirm.gif)
 
 ## ![Classes](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-classes.png)
 
@@ -26,9 +28,9 @@ Six classes come with the mod. The **Mage** joins them when Iron's Spells 'n Spe
 
 ## ![Strange stars](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-stars.png)
 
-**Keystones** sit at the tip of each class and trade a big advantage for a drawback. Thousand Cuts lands critical hits far more often, but each one is weaker. Some keystones come in **exclusive pairs**: take one and the other is locked.
+**Keystones** sit at the tip of each class and trade a big advantage for a drawback. Juggernaut makes heavy weapons hit harder and keeps you on your feet, but you attack slower. Some keystones come in **exclusive pairs**: take one and the other is locked.
 
-![The Thousand Cuts keystone and its tooltip](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/keystones.png)
+![The Juggernaut keystone and its tooltip](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/keystones.png)
 
 A **black hole** makes the skills you own around it stronger and seals the ones you don't. **Astral gates** link opposite sides of the chart.
 
@@ -36,7 +38,7 @@ A **black hole** makes the skills you own around it stronger and seals the ones 
 
 ## ![The living sky](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-sky.png)
 
-![A falling star at night and the moon covering the sun during an eclipse](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/living-sky.png)
+<p align="center"><img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/star-shower.gif" alt="Falling stars crossing the night sky during a star shower" width="49%"> <img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/eclipse-begins.gif" alt="The moon covering the sun over a village" width="49%"></p>
 
 - **Falling stars** cross the sky at night and leave a Star Fragment where they land. A fragment is worth one skill point.
 - **Star showers** fill a whole night with them, about once every 12 days.
