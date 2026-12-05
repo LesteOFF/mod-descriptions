@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia da descrição: Celestial Skill Tree</title>
+<style>
+:root { color-scheme: dark; --ground: #0d0d14; --sheet: #1b1c24; --ink: #dcdce4; --strong: #ffffff; --soft: #a9aab8; --line: #343644; --link: #f0c95a; --code: #2a2c38; --bar: #14141f; }
+:root[data-theme="light"] { color-scheme: light; --ground: #e4e5ea; --sheet: #ffffff; --ink: #2b2c35; --strong: #101117; --soft: #5b5d6b; --line: #d3d5de; --link: #80600a; --code: #eef0f4; --bar: #ffffff; }
+* { box-sizing: border-box; }
+::selection { background: #f4d05c; color: #14141f; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding: 10px 20px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.bar strong { color: var(--strong); margin-right: auto; }
+fieldset { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; }
+legend { float: left; margin-right: 8px; padding: 0; color: var(--soft); font-size: 14px; }
+button { font: inherit; font-size: 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--link); }
+button[aria-pressed="true"] { background: #f4d05c; border-color: #f4d05c; color: #14141f; font-weight: 600; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.sheet { max-width: 860px; margin: 32px auto; padding: 28px 32px; background: var(--sheet); border-radius: 10px; }
+body[data-width="phone"] .sheet { max-width: 400px; padding: 18px 16px; }
+.sheet img { max-width: 100%; height: auto; vertical-align: middle; border-radius: 3px; }
+.sheet h2 { margin: 44px 0 14px; font-size: 1.5rem; line-height: 1.25; color: var(--strong); }
+.sheet h2 img { display: block; width: 100%; }
+.sheet p, .sheet ul, .sheet ol { margin: 0 0 16px; }
+.sheet li { margin: 4px 0; padding-left: 4px; }
+.sheet li::marker { color: var(--link); }
+.sheet strong { color: var(--strong); }
+.sheet a { color: var(--link); text-underline-offset: 3px; }
+.sheet code { padding: 1px 6px; border-radius: 4px; background: var(--code); font-size: 0.9em; }
+.sheet hr { margin: 28px 0; border: 0; border-top: 1px solid var(--line); }
+.sheet table { width: 100%; margin: 0 0 16px; border-collapse: collapse; }
+.sheet th { text-align: left; color: var(--strong); }
+.sheet th, .sheet td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+.sheet td:first-child { white-space: nowrap; }
+[align="center"] { text-align: center; }
+body[data-width="phone"] .sheet th, body[data-width="phone"] .sheet td { padding: 7px 8px; font-size: 14px; overflow-wrap: anywhere; }
+body[data-width="phone"] .sheet td:first-child { white-space: normal; }
+@media (max-width: 600px) { .sheet { margin: 0; padding: 18px 16px; border-radius: 0; } .sheet td:first-child { white-space: normal; } .sheet th, .sheet td { padding: 7px 8px; font-size: 14px; overflow-wrap: anywhere; } }
+</style>
+</head>
+<body data-width="desktop">
+<div class="bar">
+<strong>Prévia da descrição</strong>
+<fieldset><legend>Site</legend><button type="button" data-group="site" data-value="curseforge" aria-pressed="true">CurseForge</button><button type="button" data-group="site" data-value="modrinth" aria-pressed="false">Modrinth</button><button type="button" data-group="site" data-value="changelog" aria-pressed="false">Changelog 2.1.6</button></fieldset>
+<fieldset><legend>Largura</legend><button type="button" data-group="width" data-value="desktop" aria-pressed="true">Computador</button><button type="button" data-group="width" data-value="phone" aria-pressed="false">Celular</button></fieldset>
+<fieldset><legend>Tema</legend><button type="button" data-group="theme" data-value="dark" aria-pressed="true">Escuro</button><button type="button" data-group="theme" data-value="light" aria-pressed="false">Claro</button></fieldset>
+</div>
+<main class="sheet" lang="en" id="curseforge">
+<p align="center"><img src="images/banner.png" alt="Celestial Skill Tree: your skills, written in the stars"></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/NeoForge-1.21.1-f4d05c?style=for-the-badge&labelColor=14141f" alt="NeoForge 1.21.1">
+<img src="https://img.shields.io/badge/Forge-1.20.1-f4d05c?style=for-the-badge&labelColor=14141f" alt="Forge 1.20.1">
+<img src="https://img.shields.io/badge/Needed_on-client_%2B_server-6fc7dd?style=for-the-badge&labelColor=14141f" alt="Needed on client and server">
+</p>
+
+<p><strong>Celestial Skill Tree</strong> turns your progression into a map of the night sky. Each class is a constellation, each skill is a star, and the tree is drawn from your world's seed, so a new world gets a new sky.</p>
+<p>Spend your experience on skill points, plan a route across the stars, and build the character you want.</p>
+<h2><img alt="The star chart" src="images/description/header-chart.png" /></h2>
+<p>Press <strong>O</strong> to open the chart. Pick a starting star and grow outward: every skill has to connect to one you already own. You can plan a whole route, undo and redo, and nothing is spent until you press <strong>Confirm</strong>.</p>
+<p><img alt="The whole star chart of one world, with six arms of skills around a center" src="images/description/star-chart.png" /></p>
+<ul>
+<li>Up to 100 skills per class, and some have up to 5 ranks</li>
+<li>Skill points come from the XP you already collect</li>
+<li>Search, filters and a character sheet that adds up every bonus</li>
+</ul>
+<h2><img alt="Classes" src="images/description/header-classes.png" /></h2>
+<p>Six classes come with the mod. The <strong>Mage</strong> joins them when Iron's Spells 'n Spellbooks, Ars Nouveau or Malum is installed.</p>
+<p><img alt="Duelist, Guardian, Arcanist, Marksman, Artificer, Berserker and Mage" src="images/description/classes.png" /></p>
+<h2><img alt="Strange stars" src="images/description/header-stars.png" /></h2>
+<p><strong>Keystones</strong> sit at the tip of each class and trade a big advantage for a drawback. Thousand Cuts lands critical hits far more often, but each one is weaker. Some keystones come in <strong>exclusive pairs</strong>: take one and the other is locked.</p>
+<p><img alt="The Thousand Cuts keystone and its tooltip" src="images/description/keystones.png" /></p>
+<p>A <strong>black hole</strong> makes the skills you own around it stronger and seals the ones you don't. <strong>Astral gates</strong> link opposite sides of the chart.</p>
+<p><img alt="A black hole on the left and an astral gate on the right" src="images/description/strange-stars.png" /></p>
+<h2><img alt="The living sky" src="images/description/header-sky.png" /></h2>
+<p><img alt="A falling star at night and the moon covering the sun during an eclipse" src="images/description/living-sky.png" /></p>
+<ul>
+<li><strong>Falling stars</strong> cross the sky at night and leave a Star Fragment where they land. A fragment is worth one skill point.</li>
+<li><strong>Star showers</strong> fill a whole night with them, about once every 12 days.</li>
+<li><strong>Eclipses</strong> come about every 20 days. Monsters walk in daylight and the undead don't burn, but you can reset your tree for free until it ends.</li>
+<li><strong>Constellated monsters</strong> carry a small constellation of their own. They are tougher than usual and drop a Star Fragment when a player kills them.</li>
+</ul>
+<p>Fragments also come from your first kill of each boss, structure chests and night fishing.</p>
+<h2><img alt="Birth signs" src="images/description/header-signs.png" /></h2>
+<p>On your first login the sky picks one of 12 birth signs for you. Its bonus is small, but you keep it forever, even after a reset.</p>
+<p><img alt="The birth chart with its twelve signs" src="images/description/birth-signs.png" /></p>
+<h2><img alt="The shared constellation" src="images/description/header-community.png" /></h2>
+<p>The whole server donates XP to light ten stars, and each one gives a bonus to everyone. The Forge and the Hunt are rivals, and so are the Bulwark and the Mirage. Light one and the other closes for good.</p>
+<p><img alt="The shared constellation with three stars lit and the Hunt closed" src="images/description/community.png" /></p>
+<p>The server remembers who donated, and the top patron wears a golden ✦ in the player list.</p>
+<h2><img alt="Getting started" src="images/description/header-start.png" /></h2>
+<ol>
+<li>Press <strong>O</strong> (rebindable) and choose your first class. The starting star is free.</li>
+<li>Buy skill points with your XP.</li>
+<li>Click the skills you want and press <strong>Confirm</strong>.</li>
+<li>Press <strong>H</strong> inside the chart for the list of controls.</li>
+</ol>
+<p>To change your mind later, craft an <strong>Orb of Reconfiguration</strong> or wait for an eclipse.</p>
+<h2><img alt="Plays well with" src="images/description/header-compat.png" /></h2>
+<p>No other mod is required. These work with it when they are installed:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1.21.1 and 1.20.1</th>
+<th>Only on 1.21.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Magic</strong></td>
+<td>Iron's Spells 'n Spellbooks, Ars Nouveau, Malum, Occultism</td>
+<td>Astral Sorcery, Forbidden &amp; Arcanus</td>
+</tr>
+<tr>
+<td><strong>Combat</strong></td>
+<td>Better Combat, Scorched Guns 2, ParCool!, MmmMmmMmmMmm</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Gear</strong></td>
+<td>Apotheosis, Apothic Attributes, Pufferfish's Attributes, Curios, Relics, Reliquary, Curse of Pandora, Enigmatic Legacy (Enigmatic Legacy+ on 1.21.1)</td>
+<td>Iron's Gems 'n Jewelry</td>
+</tr>
+<tr>
+<td><strong>Monsters</strong></td>
+<td>Champions, L2Hostility, Mowzie's Mobs, Better Mob Combat Reimagined, Ice and Fire</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>World</strong></td>
+<td></td>
+<td>Supplementaries, No Man's Land, Cirrus</td>
+</tr>
+<tr>
+<td><strong>Tech and scripting</strong></td>
+<td>Create, KubeJS</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td>JEI, Jade, Legendary Tabs</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What changes on 1.20.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apotheosis</strong></td>
+<td>Celestial keystone affixes roll as regular stat affixes.</td>
+</tr>
+<tr>
+<td><strong>L2 Damage Tracker</strong></td>
+<td>The Oak birth sign gives -5% damage taken.</td>
+</tr>
+<tr>
+<td><strong>Stats sheet</strong></td>
+<td>Percentage attributes from other mods show up as plain numbers.</td>
+</tr>
+<tr>
+<td><strong>Config screen</strong></td>
+<td>Install <a href="https://www.curseforge.com/minecraft/mc-mods/configured">Configured</a> to open it from the mod list, or edit <code>config/celestialskilltree-client.toml</code> by hand.</td>
+</tr>
+</tbody>
+</table>
+<h2><img alt="FAQ" src="images/description/header-faq.png" /></h2>
+<p><strong>Can I use this mod in my modpack?</strong><br />
+Yes! Just keep the credit and don't reupload the jar.</p>
+<p><strong>Which versions and loaders?</strong><br />
+NeoForge 1.21.1 and Forge 1.20.1. Fabric and other versions aren't planned.</p>
+<p><strong>Can I change the skills?</strong><br />
+Yes. Classes, skills, keystones and rules are JSON files in a datapack. <code>/celestialskilltree validate</code> shows exactly which file and field is wrong.</p>
+<p><strong>Is it multiplayer friendly?</strong><br />
+Yes. The server validates every purchase, and the server config controls prices, caps and every bonus.</p>
+<hr />
+<p>If you want a server to play with friends, <a href="https://url-shortener.curseforge.com/pqCuk"><strong>BisectHosting</strong></a> rents modded Minecraft servers. Using this link supports the development of Celestial Skill Tree.</p>
+<hr />
+<p>Inspired by <a href="https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree">Passive Skill Tree</a> by Daripher. Eclipses, falling stars and star showers (and their sounds) are inspired by <a href="https://www.curseforge.com/minecraft/mc-mods/nyx">Nyx</a> by Ellpeck (MIT) and its port Hyxcate.</p>
+<p>Most skill icons are redrawn from <a href="https://game-icons.net">game-icons.net</a> icons by Lorc, Delapouite, Skoll, Carl Olsen, Sbed, Caro Asercion, DarkZaitzev and Zeromancer, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+</main>
+<main class="sheet" lang="en" id="modrinth" hidden>
+<p align="center">
+<img src="https://img.shields.io/badge/NeoForge-1.21.1-f4d05c?style=for-the-badge&labelColor=14141f" alt="NeoForge 1.21.1">
+<img src="https://img.shields.io/badge/Forge-1.20.1-f4d05c?style=for-the-badge&labelColor=14141f" alt="Forge 1.20.1">
+<img src="https://img.shields.io/badge/Needed_on-client_%2B_server-6fc7dd?style=for-the-badge&labelColor=14141f" alt="Needed on client and server">
+</p>
+
+<p><strong>Celestial Skill Tree</strong> turns your progression into a map of the night sky. Each class is a constellation, each skill is a star, and the tree is drawn from your world's seed, so a new world gets a new sky.</p>
+<p>Spend your experience on skill points, plan a route across the stars, and build the character you want.</p>
+<h2><img alt="The star chart" src="images/description/header-chart.png" /></h2>
+<p>Press <strong>O</strong> to open the chart. Pick a starting star and grow outward: every skill has to connect to one you already own. You can plan a whole route, undo and redo, and nothing is spent until you press <strong>Confirm</strong>.</p>
+<p><img alt="The whole star chart of one world, with six arms of skills around a center" src="images/description/star-chart.png" /></p>
+<ul>
+<li>Up to 100 skills per class, and some have up to 5 ranks</li>
+<li>Skill points come from the XP you already collect</li>
+<li>Search, filters and a character sheet that adds up every bonus</li>
+</ul>
+<h2><img alt="Classes" src="images/description/header-classes.png" /></h2>
+<p>Six classes come with the mod. The <strong>Mage</strong> joins them when Iron's Spells 'n Spellbooks, Ars Nouveau or Malum is installed.</p>
+<p><img alt="Duelist, Guardian, Arcanist, Marksman, Artificer, Berserker and Mage" src="images/description/classes.png" /></p>
+<h2><img alt="Strange stars" src="images/description/header-stars.png" /></h2>
+<p><strong>Keystones</strong> sit at the tip of each class and trade a big advantage for a drawback. Thousand Cuts lands critical hits far more often, but each one is weaker. Some keystones come in <strong>exclusive pairs</strong>: take one and the other is locked.</p>
+<p><img alt="The Thousand Cuts keystone and its tooltip" src="images/description/keystones.png" /></p>
+<p>A <strong>black hole</strong> makes the skills you own around it stronger and seals the ones you don't. <strong>Astral gates</strong> link opposite sides of the chart.</p>
+<p><img alt="A black hole on the left and an astral gate on the right" src="images/description/strange-stars.png" /></p>
+<h2><img alt="The living sky" src="images/description/header-sky.png" /></h2>
+<p><img alt="A falling star at night and the moon covering the sun during an eclipse" src="images/description/living-sky.png" /></p>
+<ul>
+<li><strong>Falling stars</strong> cross the sky at night and leave a Star Fragment where they land. A fragment is worth one skill point.</li>
+<li><strong>Star showers</strong> fill a whole night with them, about once every 12 days.</li>
+<li><strong>Eclipses</strong> come about every 20 days. Monsters walk in daylight and the undead don't burn, but you can reset your tree for free until it ends.</li>
+<li><strong>Constellated monsters</strong> carry a small constellation of their own. They are tougher than usual and drop a Star Fragment when a player kills them.</li>
+</ul>
+<p>Fragments also come from your first kill of each boss, structure chests and night fishing.</p>
+<h2><img alt="Birth signs" src="images/description/header-signs.png" /></h2>
+<p>On your first login the sky picks one of 12 birth signs for you. Its bonus is small, but you keep it forever, even after a reset.</p>
+<p><img alt="The birth chart with its twelve signs" src="images/description/birth-signs.png" /></p>
+<h2><img alt="The shared constellation" src="images/description/header-community.png" /></h2>
+<p>The whole server donates XP to light ten stars, and each one gives a bonus to everyone. The Forge and the Hunt are rivals, and so are the Bulwark and the Mirage. Light one and the other closes for good.</p>
+<p><img alt="The shared constellation with three stars lit and the Hunt closed" src="images/description/community.png" /></p>
+<p>The server remembers who donated, and the top patron wears a golden ✦ in the player list.</p>
+<h2><img alt="Getting started" src="images/description/header-start.png" /></h2>
+<ol>
+<li>Press <strong>O</strong> (rebindable) and choose your first class. The starting star is free.</li>
+<li>Buy skill points with your XP.</li>
+<li>Click the skills you want and press <strong>Confirm</strong>.</li>
+<li>Press <strong>H</strong> inside the chart for the list of controls.</li>
+</ol>
+<p>To change your mind later, craft an <strong>Orb of Reconfiguration</strong> or wait for an eclipse.</p>
+<h2><img alt="Plays well with" src="images/description/header-compat.png" /></h2>
+<p>No other mod is required. These work with it when they are installed:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1.21.1 and 1.20.1</th>
+<th>Only on 1.21.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Magic</strong></td>
+<td>Iron's Spells 'n Spellbooks, Ars Nouveau, Malum, Occultism</td>
+<td>Astral Sorcery, Forbidden &amp; Arcanus</td>
+</tr>
+<tr>
+<td><strong>Combat</strong></td>
+<td>Better Combat, Scorched Guns 2, ParCool!, MmmMmmMmmMmm</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Gear</strong></td>
+<td>Apotheosis, Apothic Attributes, Pufferfish's Attributes, Curios, Relics, Reliquary, Curse of Pandora, Enigmatic Legacy (Enigmatic Legacy+ on 1.21.1)</td>
+<td>Iron's Gems 'n Jewelry</td>
+</tr>
+<tr>
+<td><strong>Monsters</strong></td>
+<td>Champions, L2Hostility, Mowzie's Mobs, Better Mob Combat Reimagined, Ice and Fire</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>World</strong></td>
+<td></td>
+<td>Supplementaries, No Man's Land, Cirrus</td>
+</tr>
+<tr>
+<td><strong>Tech and scripting</strong></td>
+<td>Create, KubeJS</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td>JEI, Jade, Legendary Tabs</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What changes on 1.20.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apotheosis</strong></td>
+<td>Celestial keystone affixes roll as regular stat affixes.</td>
+</tr>
+<tr>
+<td><strong>L2 Damage Tracker</strong></td>
+<td>The Oak birth sign gives -5% damage taken.</td>
+</tr>
+<tr>
+<td><strong>Stats sheet</strong></td>
+<td>Percentage attributes from other mods show up as plain numbers.</td>
+</tr>
+<tr>
+<td><strong>Config screen</strong></td>
+<td>Install <a href="https://www.curseforge.com/minecraft/mc-mods/configured">Configured</a> to open it from the mod list, or edit <code>config/celestialskilltree-client.toml</code> by hand.</td>
+</tr>
+</tbody>
+</table>
+<h2><img alt="FAQ" src="images/description/header-faq.png" /></h2>
+<p><strong>Can I use this mod in my modpack?</strong><br />
+Yes! Just keep the credit and don't reupload the jar.</p>
+<p><strong>Which versions and loaders?</strong><br />
+NeoForge 1.21.1 and Forge 1.20.1. Fabric and other versions aren't planned.</p>
+<p><strong>Can I change the skills?</strong><br />
+Yes. Classes, skills, keystones and rules are JSON files in a datapack. <code>/celestialskilltree validate</code> shows exactly which file and field is wrong.</p>
+<p><strong>Is it multiplayer friendly?</strong><br />
+Yes. The server validates every purchase, and the server config controls prices, caps and every bonus.</p>
+<h2>About AI usage</h2>
+<p>This mod was made with heavy use of generative AI. Most of the code and the textures were produced with AI tools; I designed the mod, directed the work, and tested, reviewed and edited everything before release.</p>
+<hr />
+<p>Inspired by <a href="https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree">Passive Skill Tree</a> by Daripher. Eclipses, falling stars and star showers (and their sounds) are inspired by <a href="https://www.curseforge.com/minecraft/mc-mods/nyx">Nyx</a> by Ellpeck (MIT) and its port Hyxcate.</p>
+<p>Most skill icons are redrawn from <a href="https://game-icons.net">game-icons.net</a> icons by Lorc, Delapouite, Skoll, Carl Olsen, Sbed, Caro Asercion, DarkZaitzev and Zeromancer, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+</main>
+<main class="sheet" lang="en" id="changelog" hidden>
+<p align="center"><img src="images/changelog/header-2.1.6.png" alt="Version 2.1.6"></p>
+<p>The tree now keeps up with your modpack, and the hidden skills got a balance pass that started with player comments. Every skill icon and node frame has been redrawn, and the stats panel runs faster.</p>
+<h2>Highlights</h2>
+<ul>
+<li>New frames for minor, notable, keystone, class hub and gateway nodes.</li>
+<li>135 skill icons redrawn in a more detailed pixel art style, plus 7 new ones for skills that used to share an icon.</li>
+<li>The stats panel costs about 40% less time per frame. In our benchmark the tree with the panel open went from 81 to 98 fps.</li>
+</ul>
+<p><img alt="Node frames in 2.1.5 and 2.1.6" src="images/changelog/frames-2.1.6.png" /></p>
+<p><img alt="Skill icons in 2.1.5 and 2.1.6" src="images/changelog/icons-2.1.6.png" /></p>
+<h2>New</h2>
+<ul>
+<li>The tree grows with the modpack. Each player's damage and survival skills get stronger as the monsters they kill and are hit by get stronger, starting from a floor set by the monsters the installed mods add. With the defaults, a 0.5% damage skill is worth about 4% against monsters with 500,000 health. Drawbacks and utility skills stay as they are, and skill texts keep showing the original numbers. Set <code>enabled</code> to false under <code>attunement</code> in the server config to turn it off.</li>
+<li>Attunement also covers the hidden skills. Their chances grow more than ordinary ones, so Vampiric Grip can reach 10% lifesteal, and their powers last longer. Powers without a cooldown are held back: Stigma of Flesh heals once every 4 seconds, and Stigma of Metabolism works once every 10 seconds and starts as a small meal, so the two now work together.</li>
+<li><code>/celestialskilltree inspect</code> shows the player's attunement.</li>
+<li>Skills and stats that borrowed the halo or crystal icon have their own now: Zenith, Sun Spirit's Blessing, Crowned, Starlit Plating, Aureal Flow, and the Forbidden Arcanus aureal regeneration, Curios ring and Curios charm rows in the stats panel. Headless Fury uses the Cornered icon.</li>
+</ul>
+<h2>Changed</h2>
+<ul>
+<li>Nine hidden skills are stronger: Vampiric Grip, Lyra's Song, Mark of Nihility, Mark of Desire, Mark of Chaos, Yeti Pelt, Phantom Guard, Captain's Flourish and Shipbreaker Survivor.</li>
+<li>The minor, notable, keystone, class hub and gateway frames are new, and the black hole, focus ring, rank pip, portal link and glow ring textures were redrawn to match. Frames are drawn at a higher resolution and line up with the screen's pixel grid, so their edges stay sharp at any zoom.</li>
+<li>135 skill icons were redrawn, including every class hub, keystone and spell school icon. All icons now come from one texture atlas, which makes the tree cheaper to draw.</li>
+<li>Icons grow with the frame in smaller steps. At some zoom levels an icon used to drop to half the size of its frame; now it fills the frame.</li>
+<li>Icons stay visible when you zoom far out. Below their real size they're drawn smoothed, so they don't break into stray pixels.</li>
+<li>When the tree opens on the whole constellation, it no longer starts zoomed out past 0.4, so the nodes stay readable.</li>
+<li>The stats panel sends its text to the GPU in one batch per frame. It used to send each line separately.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+<li><code>/kill</code> and the void now kill a player whose Shipbreaker Survivor is ready.</li>
+<li>Milk and other drinks that don't feed no longer trigger skills that work when you eat, such as Stigma of Flesh.</li>
+</ul>
+</main>
+<script>
+const apply = {
+  site: value => ["curseforge", "modrinth", "changelog"].forEach(id => { document.getElementById(id).hidden = id !== value; }),
+  width: value => { document.body.dataset.width = value; },
+  theme: value => { document.documentElement.dataset.theme = value; }
+};
+document.querySelectorAll("button[data-group]").forEach(button => button.addEventListener("click", () => {
+  const { group, value } = button.dataset;
+  document.querySelectorAll(`button[data-group="${group}"]`).forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+  apply[group](value);
+}));
+</script>
+</body>
+</html>
