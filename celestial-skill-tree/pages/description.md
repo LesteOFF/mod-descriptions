@@ -112,3 +112,5 @@ If you want a server to play with friends, [**BisectHosting**](https://url-short
 ---
 
 Inspired by [Passive Skill Tree](https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree) by Daripher. Eclipses, falling stars and star showers (and their sounds) are inspired by [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) by Ellpeck (MIT) and its port Hyxcate.
+
+Most skill icons are redrawn from [game-icons.net](https://game-icons.net) icons by Lorc, Delapouite, Skoll, Carl Olsen, Sbed, Caro Asercion, DarkZaitzev and Zeromancer, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

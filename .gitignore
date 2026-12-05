@@ -1,3 +1,5 @@
-make_banner.py
-make_description_images.py
-gallery.md
+celestial-skill-tree/scripts/
+celestial-skill-tree/fonts/
+__pycache__/
+.migration/
+.impeccable/

@@ -2,27 +2,41 @@
 
 Everything needed to fill the Celestial Skill Tree project page.
 
+```
+preview.html     open in a browser to see the description, the Modrinth version and the changelog
+pages/           text to paste: description.md, modrinth-description.md, gallery.md, changelog-<version>.md
+images/          banner, gallery, description and changelog pictures (linked from the pages, keep the paths)
+scripts/         common.py holds the shared drawing code; the other scripts build the pictures
+fonts/           PixelifySans.ttf, used for every title in the pictures
+```
+
 | File | Where it goes |
 |---|---|
-| `description.md` | Description (paste it in the Markdown editor) |
+| `pages/description.md` | Description (paste it in the Markdown editor) |
+| `pages/changelog-<version>.md` | Changelog field of the file upload |
 | `images/banner.png` | Top of the description |
 | `images/gallery/*.png` | Images tab, in this order |
+
+The pages link the pictures from `raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/`,
+so push this repository before publishing, and don't move or rename anything inside `images/`.
 
 ## Summary
 
 Your skills, written in the stars. A constellation skill tree that is different in every world.
 
-## Banner
+## Scripts
 
-The repository is private, so the banner has to be hosted by CurseForge: upload `images/banner.png` with the image
-button of the description editor and put the link it gives (`https://media.forgecdn.net/...`) in place of
-`BANNER_URL`.
+Run them from the `scripts` folder. `<mod repo>` is the path to the
+[celestial-skill-tree](https://github.com/LesteOFF/celestial-skill-tree) repository.
 
-To redraw it after a visual change, run `./gradlew runClient -Pvisualqa -Pgallery` in the
-[celestial-skill-tree](https://github.com/LesteOFF/celestial-skill-tree) repository (it writes
-`run/screenshots/gallery_banner_tree.png`, the tree without the HUD) and then
-`python celestial-skill-tree/make_banner.py <path to that png>` from this repository, which dims the shot and lays
-`images/banner_title.png` (logo, title and tagline) over it.
+| Command | What it does |
+|---|---|
+| `python description_images.py <mod repo>` | Redraws the headers and framed pictures in `images/description` from the mod textures and the screenshots in `<mod repo>/run/screenshots` |
+| `python changelog_images.py <mod repo> <old commit> <old version> <new version>` | Draws `images/changelog`: a version header and old → new comparisons of the node frames and icons. The old textures come from `<old commit>` |
+| `python banner.py <tree screenshot>` | Dims the shot and lays `images/banner_title.png` over it |
+
+For the banner, run `./gradlew runClient -Pvisualqa -Pgallery` in the mod repository first; it writes
+`run/screenshots/gallery_banner_tree.png`, the tree without the HUD.
 
 ## Gallery
 
