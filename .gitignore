@@ -3,3 +3,4 @@ celestial-skill-tree/fonts/
 __pycache__/
 .migration/
 .impeccable/
+docs/*
