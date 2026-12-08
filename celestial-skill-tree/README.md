@@ -22,7 +22,7 @@ so push this repository before publishing, and don't move or rename anything ins
 
 ## Summary
 
-Your skills, written in the stars. A constellation skill tree that is different in every world.
+A constellation skill tree generated from your world's seed, so every world has its own sky.
 
 ## Scripts
 

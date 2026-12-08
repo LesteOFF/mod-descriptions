@@ -95,17 +95,16 @@ No other mod is required. These work with it when they are installed:
 
 ## ![FAQ](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-faq.png)
 
-**Can I use this mod in my modpack?**
-Yes! Just keep the credit and don't reupload the jar.
-
-**Which versions and loaders?**
-NeoForge 1.21.1 and Forge 1.20.1. Fabric and other versions aren't planned.
-
-**Can I change the skills?**
-Yes. Classes, skills, keystones and rules are JSON files in a datapack. `/celestialskilltree validate` shows exactly which file and field is wrong.
-
-**Is it multiplayer friendly?**
-Yes. The server validates every purchase, and the server config controls prices, caps and every bonus.
+1. **Can I use this mod in my modpack?**<br>
+   Yes! Just keep the credit and don't reupload the jar.
+2. **Which versions and loaders?**<br>
+   NeoForge 1.21.1 and Forge 1.20.1. Fabric and other versions aren't planned.
+3. **Can I change the skills?**<br>
+   Yes. Classes, skills, keystones and rules are JSON files in a datapack. `/celestialskilltree validate` shows exactly which file and field is wrong.
+4. **Is it multiplayer friendly?**<br>
+   Yes. The server validates every purchase, and the server config controls prices, caps and every bonus.
+5. **Did you use AI to make this?**<br>
+   Yes, to be more productive. Also, I'm Brazilian, so I often can't find the right material for making mods. And of course there's the usual line you've probably heard before: "the ideas are entirely mine and I supervised every step." Either way, I'm a software engineer with a technical course and one degree done, and I'm halfway through a second degree in Computer Science. I work with programming every day, which takes up a good part of my time, and making mods like this one is my hobby (and a great excuse to sharpen my Java). I understand most of the code: I usually write a first draft and then use AI to improve it. I'm an incurable perfectionist (it runs in the family) and I'd hate to publish something unfinished. I first made this mod to play with my little brother, but he encouraged me to post it because he thought a lot of people would like it. I make the textures myself, either by hand or procedurally. Honestly, I really don't like AI-made textures; I might use one as a placeholder, but only in extreme cases. The exception is most of the skill icons, which come from game-icons.net (credits at the bottom).
 
 ---
 
@@ -115,4 +114,4 @@ If you want a server to play with friends, [**BisectHosting**](https://url-short
 
 Inspired by [Passive Skill Tree](https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree) by Daripher. Eclipses, falling stars and star showers (and their sounds) are inspired by [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) by Ellpeck (MIT) and its port Hyxcate.
 
-Most skill icons are redrawn from [game-icons.net](https://game-icons.net) icons by Lorc, Delapouite, Skoll, Carl Olsen, Sbed, Caro Asercion, DarkZaitzev and Zeromancer, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Most skill icons come from [game-icons.net](https://game-icons.net) icons by Lorc, Delapouite, Skoll, Carl Olsen, Sbed, Caro Asercion, DarkZaitzev and Zeromancer, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
