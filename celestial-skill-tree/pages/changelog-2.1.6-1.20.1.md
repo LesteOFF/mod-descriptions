@@ -38,7 +38,9 @@ This is the Forge 1.20.1 release of 2.1.6. The tree now keeps up with your modpa
 - Icons stay visible when you zoom far out. Below their real size they're drawn smoothed, so they don't break into stray pixels.
 - When the tree opens on the whole constellation, it no longer starts zoomed out past 0.4, so the nodes stay readable.
 - The stats panel sends its text to the GPU in one batch per frame. It used to send each line separately.
-- The admin commands are grouped under six names: `open`, `validate`, `inspect`, `player`, `world` and `regenerate`. Everything that changes players now starts with `player <targets>`, and every node command accepts several players. Scripts and command blocks that use the old names need updating:
+- The admin commands are grouped under six names: `open`, `validate`, `inspect`, `player`, `world` and `regenerate`. Everything that changes players now starts with `player <targets>`, and every node command accepts several players.
+
+Scripts and command blocks that use the old names need updating:
 
 | Before | Now |
 | --- | --- |
