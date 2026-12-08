@@ -63,3 +63,9 @@ This is the Forge 1.20.1 release of 2.1.6. The tree now keeps up with your modpa
 - Stigma of Inertia uses the Stone Cage effect from L2Complements, so it now joins the tree only when that mod is installed. Without it, a modpack could end up with no tree at all.
 - `/kill` and the void now kill a player whose Shipbreaker Survivor is ready.
 - Milk and other drinks that don't feed no longer trigger skills that work when you eat, such as Stigma of Flesh.
+
+---
+
+<p align="center"><b>Spoiler: version 3.0</b></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/changelog/spoiler-3.0-1p.gif" alt="Spoiler of version 3.0, first person" width="400"> <img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/changelog/spoiler-3.0-3p.gif" alt="Spoiler of version 3.0, third person" width="400"></p>

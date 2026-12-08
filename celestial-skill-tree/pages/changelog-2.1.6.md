@@ -62,3 +62,9 @@ The tree now keeps up with your modpack, and the hidden skills got a balance pas
 - The eclipse no longer shows two suns. The moon used to slide in from the side with its corona already lit, while the sun was still visible next to it. Now the moon fades in over the sun, and the corona opens once the sun is covered.
 - `/kill` and the void now kill a player whose Shipbreaker Survivor is ready.
 - Milk and other drinks that don't feed no longer trigger skills that work when you eat, such as Stigma of Flesh.
+
+---
+
+<p align="center"><b>Spoiler: version 3.0</b></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/changelog/spoiler-3.0-1p.gif" alt="Spoiler of version 3.0, first person" width="400"> <img src="https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/changelog/spoiler-3.0-3p.gif" alt="Spoiler of version 3.0, third person" width="400"></p>
