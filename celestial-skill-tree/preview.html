@@ -43,7 +43,7 @@ body[data-width="phone"] .sheet td:first-child { white-space: normal; }
 <body data-width="desktop">
 <div class="bar">
 <strong>Prévia da descrição</strong>
-<fieldset><legend>Site</legend><button type="button" data-group="site" data-value="curseforge" aria-pressed="true">CurseForge</button><button type="button" data-group="site" data-value="modrinth" aria-pressed="false">Modrinth</button><button type="button" data-group="site" data-value="changelog" aria-pressed="false">Changelog 2.1.6</button></fieldset>
+<fieldset><legend>Site</legend><button type="button" data-group="site" data-value="curseforge" aria-pressed="true">CurseForge</button><button type="button" data-group="site" data-value="modrinth" aria-pressed="false">Modrinth</button><button type="button" data-group="site" data-value="changelog" aria-pressed="false">Changelog 2.1.7</button><button type="button" data-group="site" data-value="changelog-1.20.1" aria-pressed="false">Changelog 2.1.7 (1.20.1)</button></fieldset>
 <fieldset><legend>Largura</legend><button type="button" data-group="width" data-value="desktop" aria-pressed="true">Computador</button><button type="button" data-group="width" data-value="phone" aria-pressed="false">Celular</button></fieldset>
 <fieldset><legend>Tema</legend><button type="button" data-group="theme" data-value="dark" aria-pressed="true">Escuro</button><button type="button" data-group="theme" data-value="light" aria-pressed="false">Claro</button></fieldset>
 </div>
@@ -328,42 +328,418 @@ Yes. The server validates every purchase, and the server config controls prices,
 <p>Most skill icons are redrawn from <a href="https://game-icons.net">game-icons.net</a> icons by Lorc, Delapouite, Skoll, Carl Olsen, Sbed, Caro Asercion, DarkZaitzev and Zeromancer, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
 </main>
 <main class="sheet" lang="en" id="changelog" hidden>
-<p align="center"><img src="images/changelog/header-2.1.6.png" alt="Version 2.1.6"></p>
-<p>The tree now keeps up with your modpack, and the hidden skills got a balance pass that started with player comments. Every skill icon and node frame has been redrawn, and the stats panel runs faster.</p>
+<p align="center"><img src="images/changelog/header-2.1.7.png" alt="Version 2.1.7"></p>
+<p>The tree has a seventh sector, the Farmer, for players who farm, breed animals, fish and cook. Food a Farmer cooks can come out with stars of quality and with seasonings that give an effect to whoever eats it. Server owners get an in-game editor for the whole tree, and the tree screen is easier to read.</p>
 <h2>Highlights</h2>
 <ul>
-<li>New frames for minor, notable, keystone, class hub and gateway nodes.</li>
-<li>135 skill icons redrawn in a more detailed pixel art style, plus 7 new ones for skills that used to share an icon.</li>
-<li>The stats panel costs about 40% less time per frame. In our benchmark the tree with the panel open went from 81 to 98 fps.</li>
+<li>The Farmer sector: 17 themes, 30 notables and 6 keystones, with 62 new icons.
+</li>
+<li>Cooked food with 1 to 3 stars and up to 3 seasonings, shown in a new food tooltip.
+</li>
+<li>11 seasonings, each with a stronger second rank, and two skills that make seasonings last longer.
+</li>
+<li>A new shape for the tree: each sector climbs through 3 to 5 arcs, and a black hole is the gate to the next arc.
+</li>
+<li>An in-game tree editor: the server owner can change every skill of the tree without touching JSON.
+</li>
+<li>The tree screen shows the way to any skill, and a class list shows how far you are in each class.
+</li>
 </ul>
-<p><img alt="Node frames in 2.1.5 and 2.1.6" src="images/changelog/frames-2.1.6.png" /></p>
-<p><img alt="Skill icons in 2.1.5 and 2.1.6" src="images/changelog/icons-2.1.6.png" /></p>
+<p><img alt="The new shape of the tree, with its arcs" src="images/changelog/tree-shape-2.1.7.png" /></p>
+<h2>The tree editor</h2>
+<p>The server owner can now build and change the tree inside the game. Run <code>/celestialskilltree editor</code>, open the tree with its usual key, and you are in the editor: every skill is visible, nothing costs points, and nothing changes for the players until you press Apply. The first time, it asks whether to start from the tree the world already has or from an empty sky, and a short tour shows where everything is.</p>
+<p align="center"><img src="images/changelog/editor-2.1.7.gif" alt="Selecting a skill, dragging it, creating a new one and giving it +2 hearts in the editor"></p>
+<p>In the clip: click a skill to open its panel, drag it to a new place, right-click empty space to create a skill, give it a ready-made effect, and Apply when you are done.</p>
+<ul>
+<li>Move skills by dragging them (Shift snaps to a grid of 10), join two skills with the link tool, and bend a path by dragging its two handles. A path can also be hidden from players and still count.
+</li>
+<li>Right-click empty space to create an empty skill, a skill that already has an effect, a keystone, a black hole, a starting node or a new class, linked to the nearest skill.
+</li>
+<li>Select many skills with Ctrl+click, a box drag or Ctrl+A, then move them together or change them all at once from the right-click menu. Ctrl+C and Ctrl+V copy and paste them, also as a mirror that counts as the same skill as the original.
+</li>
+<li>The panel on the right reads like sentences: name and description, kind, cost and levels, icon, class, what the skill does and its rules. Any skill can use any frame, in any color, at half to three times its size.
+</li>
+<li>Adding an effect starts with ready-made ones such as "+2 hearts", "+10% speed" or "more chance of food with a star". Every list can be searched and says what each option does in one line, and attributes are grouped into defense, attack, work and movement.
+</li>
+<li>Rules say what a skill needs, which skills it excludes, when it shows up and how it looks, each picked from a list and shown as a sentence.
+</li>
+<li>"Player tooltip" shows the skill as players will see it, and "Mark as bought" lets you try a build without spending points.
+</li>
+<li>Ctrl+Z and Ctrl+Y undo and redo. Apply checks the whole tree first: if something is wrong, nothing is saved and a report lists the problems, some with a button that fixes them. Players get their points back for skills that left, and the last 10 trees are kept in <code>config/celestialskilltree/tree_backups/</code>.
+</li>
+<li>Images and loose texts can sit behind the skills, and "Open the tree here" chooses where the tree opens for players. F1 lists every shortcut, and only one person edits at a time.
+</li>
+</ul>
+<p><img alt="The skill panel of the editor" src="images/changelog/editor-2.1.7.png" /></p>
+<p><img alt="Ready-made effects and the list of rules" src="images/changelog/editor-menus-2.1.7.png" /></p>
+<p>The tree you apply is saved in <code>config/celestialskilltree/tree/</code>, like a quest book in a quest mod. New worlds use it, a modpack ships it by copying that folder, and older worlds switch to it with <code>/celestialskilltree tree use_default</code>. <code>/celestialskilltree tree reset</code> removes it, and each world draws its own tree again.</p>
+<h2>The tree screen</h2>
+<ul>
+<li>Point the mouse at a skill you don't have yet, and the cheapest way to it from the skills you own lights up in gold. Shift+click marks that whole way at once. The same hover draws white lines to the skills it unlocks next.
+</li>
+<li>Without hovering, the lines tell you where you can go: amber for what you already learned, gold from your skills to a skill you can learn right now, dark for everything else.
+</li>
+<li>A locked skill's tooltip says what is missing, such as "Learn Bastion first" or "Spend 10 points in Guardian first".
+</li>
+<li>A new button on the left opens a list of the classes, each with a bar of how many of its skills you learned. Click a class to fly there.
+</li>
+<li>The help (H) explains every color, mark and line on the tree.
+</li>
+</ul>
+<p><img alt="The gold way to a locked keystone" src="images/changelog/tree-paths-2.1.7.png" /></p>
+<p><img alt="The class list" src="images/changelog/class-list-2.1.7.png" /></p>
+<h2>The Farmer</h2>
+<p>The seventh sector is for players who farm, breed animals, fish and cook. Its skills make crops drop more and grow around you when you harvest, give experience for harvesting, breeding, fishing and cooking, and give twins when you breed animals. A harvest also counts when a mod such as Harvest with Ease, RightClickHarvest or Quark picks a ripe crop with a right click and replants it, or when the crop picks itself, like Farmer's Delight tomatoes and Farm &amp; Charm strawberries. A slice of cake or pie eaten from the block counts as a meal.</p>
+<p><img alt="Farmer themes and keystones" src="images/changelog/colonist-2.1.7.png" /></p>
+<ul>
+<li>Themes: Bountiful Fields, Quickening Hands, Sun and Soil and Orchard Keeper for the fields; Herd Keeper, Animal Bond, Stable Hand and Shepherd's Crook for the herd; Patient Line, Deep Waters, Sea Bounty and Rod and Reel for fishing; Home Cook, Spice Rack, Well Fed, Baker's Oven and Field Rations for the kitchen.
+</li>
+<li>Keystones:
+<ul>
+<li>Grand Chef: food you cook gets stars much more often and takes one more seasoning, but you deal 10% less damage.
+</li>
+<li>Everbloom: every harvest grows the crops within 5 blocks, but you attack 10% slower.
+</li>
+<li>Herd Lord: animals you breed have a 25% chance of twins, but you move 5% slower.
+</li>
+<li>Land Bound and Sea Bound exclude each other: one favours harvests, the other fishing, and each makes the other activity worse.
+</li>
+<li>Fertile Core is the sector's black hole.
+</li>
+</ul>
+</li>
+</ul>
+<h3>Food with stars</h3>
+<p>Food a Farmer takes out of a crafting table, furnace, smoker or another mod's cooking station can come out Homemade (1 star), Well-made (2) or Masterwork (3). The Culinary Quality stat sets the chance of the first star, and each further star has half the previous chance. The stars stay on the item, so anyone can eat it; food bought from villagers comes out plain.</p>
+<p><img alt="Food with one, two and three stars" src="images/changelog/food-2.1.7.png" /></p>
+<h3>Seasonings</h3>
+<p>Each seasoning skill adds its effect to the food you cook, up to 2 per dish (3 with Grand Chef). Stars make seasonings last longer: 1.5 times at 2 stars, twice at 3.</p>
+<p><img alt="The eleven seasonings" src="images/changelog/seasonings-2.1.7.png" /></p>
+<table>
+<thead>
+<tr><th>Seasoning</th><th>Effect</th><th>Food</th></tr>
+</thead>
+<tbody>
+<tr><td>Spicy</td><td>Strength I, 30s</td><td>any</td></tr>
+<tr><td>Comforting</td><td>Regeneration I, 10s</td><td>any</td></tr>
+<tr><td>Hearty</td><td>Absorption I, 30s</td><td>any</td></tr>
+<tr><td>Warming</td><td>Fire Resistance, 30s</td><td>any</td></tr>
+<tr><td>Nourishing</td><td>Nourishment, 60s (Farmer's Delight)</td><td>any</td></tr>
+<tr><td>Refreshing</td><td>Water Breathing, 30s</td><td>cooked fish</td></tr>
+<tr><td>Light</td><td>Speed I, 45s</td><td>fruit, vegetables and berries</td></tr>
+<tr><td>Sweet</td><td>Haste I, 30s</td><td>cookies, pies, candy and honey</td></tr>
+<tr><td>Bright</td><td>Night Vision, 60s</td><td>carrots and golden food</td></tr>
+<tr><td>Smoked</td><td>Resistance I, 20s</td><td>cooked meat</td></tr>
+<tr><td>Feathered</td><td>Slow Falling, 15s</td><td>chicken, eggs and pumpkin pie</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Every seasoning skill has a second rank. At rank 2 an effect with levels goes up one level and lasts two thirds as long (Spicy goes from Strength I for 30s to Strength II for 20s); effects without levels last twice as long. The tooltip shows both ranks.
+</li>
+<li>Seasoning Duration, a new stat, makes the seasonings in your food last longer. Slow Simmer gives 15% per rank (3 ranks) and Preserves 25%, so with both, Strength II from Spicy lasts 34s.
+</li>
+<li>Food follows the modpack like the rest of the tree. The extra health from stars grows with the eater's survival attunement, and seasonings grow like hidden skill powers: they last up to 1.5 times as long, Strength gains levels with the eater's damage and Absorption with their survival, up to level 10. The tooltip keeps the base numbers.
+</li>
+<li>The food tooltip shows the stars and a small icon per seasoning. Hold Shift for the extra health and hunger and each seasoning's effect and time, or turn on <code>detailedTooltips</code> in the client config.
+</li>
+</ul>
+<h3>With other mods</h3>
+<ul>
+<li>Starcatcher replaces Patient Wait with Steady Line and Patient Angler.
+</li>
+<li>Stardew Fishing replaces Patient Wait with Reel Master, which gives more experience per catch for the minigame.
+</li>
+<li>Aquaculture replaces Tide Reader with Aquaculturist, which gives luck while holding a fishing rod.
+</li>
+<li>Mystical Agriculture adds Essence Harvest.
+</li>
+<li>Farmer's Delight replaces Steady Hand with Pot Master and adds the Nourishing seasoning.
+</li>
+<li>Spice of Life: Carrot Edition replaces Full Belly with Varied Palate.
+</li>
+<li>With Quality Food, the Farmer leaves food quality to Quality Food: its cooking quality skills give luck instead, Grand Chef becomes Lucky Chef, and seasonings still go on the food.
+</li>
+</ul>
 <h2>New</h2>
 <ul>
-<li>The tree grows with the modpack. Each player's damage and survival skills get stronger as the monsters they kill and are hit by get stronger, starting from a floor set by the monsters the installed mods add. With the defaults, a 0.5% damage skill is worth about 4% against monsters with 500,000 health. Drawbacks and utility skills stay as they are, and skill texts keep showing the original numbers. Set <code>enabled</code> to false under <code>attunement</code> in the server config to turn it off.</li>
-<li>Attunement also covers the hidden skills. Their chances grow more than ordinary ones, so Vampiric Grip can reach 10% lifesteal, and their powers last longer. Powers without a cooldown are held back: Stigma of Flesh heals once every 4 seconds, and Stigma of Metabolism works once every 10 seconds and starts as a small meal, so the two now work together.</li>
-<li><code>/celestialskilltree inspect</code> shows the player's attunement.</li>
-<li>Skills and stats that borrowed the halo or crystal icon have their own now: Zenith, Sun Spirit's Blessing, Crowned, Starlit Plating, Aureal Flow, and the Forbidden Arcanus aureal regeneration, Curios ring and Curios charm rows in the stats panel. Headless Fury uses the Cornered icon.</li>
+<li>New stats: Culinary Quality, Twins, Seasoning Slots and Seasoning Duration.
+</li>
+<li>A <code>colonist</code> section in the server config: <code>qualityStep</code>, and <code>heal</code>, <code>food</code> and <code>seasoningDuration</code> for each number of stars.
+</li>
+<li>Strong minor skills. Notables that only raise a stat are now strong minors: a gold square with the same numbers and price, placed along the arcs. The purple notable is kept for skills that change how you play.
+</li>
+<li>A smaller tree per world: <code>/celestialskilltree tree rings &lt;4-6&gt;</code> sets how many orbits each sector has (the inner ring counts), and <code>/celestialskilltree tree size &lt;skills&gt;</code> sets the most skills per sector. The server config has a default for both (<code>tree.rings</code> and <code>tree.sizePerSector</code>, 0 means no limit). A size keeps the orbits and makes them shorter, so every orbit still closes; a sector drops an orbit only when even the shortest ones do not fit. Strong minors leave first, starting with those that repeat a stat, then notables of themes that still have another one. Black holes, keystones and the last notable of each theme stay when they fit, and the command lists what left. <code>reset</code> goes back to the config, and players get their points back for skills that left.
+</li>
+<li>A chat message when a new tree gives points back: "The skill tree changed: N point(s) came back to you".
+</li>
+<li>For datapacks: a file at the same path with <code>"disabled": true</code> switches off a class, theme or keystone that another pack (or the mod) adds.
+</li>
+<li>For datapacks: <code>data/celestialskilltree/skill_layout/main.json</code> places skills by hand, with pinned positions, extra paths, removed paths and loose skills, applied on top of the drawn tree. A pin for a skill not in the tree is ignored with a warning.
+</li>
+<li>For datapacks: <code>"tier"</code> (1 to 3) on a notable chooses its arc, <code>"kind"</code> (<code>notable</code> or <code>major</code>) overrides the strong minor detection, and a class may add a <code>"gate"</code> block (name, icon, effects) for the gates the tree adds.
+</li>
+<li>For datapacks: the <code>seasoning</code> effect, the <code>on_harvest</code>, <code>on_fish</code>, <code>on_breed</code> and <code>on_cook</code> triggers, the <code>grow_area</code> and <code>grant_experience</code> actions, the <code>food_level_at_least</code> condition, and <code>unless_mod</code>, which removes a theme, skill or entry when any of the listed mods is installed.
+</li>
 </ul>
 <h2>Changed</h2>
 <ul>
-<li>Nine hidden skills are stronger: Vampiric Grip, Lyra's Song, Mark of Nihility, Mark of Desire, Mark of Chaos, Yeti Pelt, Phantom Guard, Captain's Flourish and Shipbreaker Survivor.</li>
-<li>The minor, notable, keystone, class hub and gateway frames are new, and the black hole, focus ring, rank pip, portal link and glow ring textures were redrawn to match. Frames are drawn at a higher resolution and line up with the screen's pixel grid, so their edges stay sharp at any zoom.</li>
-<li>135 skill icons were redrawn, including every class hub, keystone and spell school icon. All icons now come from one texture atlas, which makes the tree cheaper to draw.</li>
-<li>Icons grow with the frame in smaller steps. At some zoom levels an icon used to drop to half the size of its frame; now it fills the frame.</li>
-<li>Icons stay visible when you zoom far out. Below their real size they're drawn smoothed, so they don't break into stray pixels.</li>
-<li>When the tree opens on the whole constellation, it no longer starts zoomed out past 0.4, so the nodes stay readable.</li>
-<li>The stats panel sends its text to the GPU in one batch per frame. It used to send each line separately.</li>
+<li>The generated tree has a new shape. The hubs sit close to the middle, inside a short inner ring that joins every sector and has no gate. Each sector then climbs through 3 to 5 arcs, bridged to the next sector on every arc, and every sector has the same number of arcs of the same length, so the tree is round. Between two arcs there is one gate: a black hole just above the arc, between two notables with two minors between them. Learn one or both before the gate, because the one you leave behind is sealed. Each theme with a notable gets a moon, a short branch that ends in that notable and always grows outward. Keystones sit in rows past the last arc, and each sector has at most one portal, on its middle arc.
+</li>
+</ul>
+<p><img alt="A black hole gate between two arcs" src="images/changelog/gate-2.1.7.png" /></p>
+<ul>
+<li>Two notables or strong minors always have at least two minors between them. Arcs grow to fit every notable, so a sector can hold up to 170 skills (<code>nodes_per_class</code> and a class's <code>nodes</code> go up to 170).
+</li>
+<li>With an odd number of sectors, one sector has no portal instead of two and reaches the others through its bridges.
+</li>
+<li>A sector needs one gate per climb but has one black hole of its own, so the tree adds the others. They only boost their neighbours, unless the class gives them effects with a <code>"gate"</code> block.
+</li>
+<li>A black hole seals and boosts only its neighbours on the arc, never the stair above it. A black hole without arc links, as in a hand-made tree from a datapack, keeps the old rule.
+</li>
+<li>The Angler and Essence Tender themes moved from the Artificer to the Farmer.
+</li>
+<li>The arrows between two linked portals show when you select either portal, learned or not.
+</li>
+<li>When a world draws its tree again, the sides of a gate stay notables, and old skills saved there or next to them move instead.
+</li>
+<li>A route you click never crosses a black hole from one side to the other, since that side would be sealed.
+</li>
+<li>When the whole tree fits on the screen, the common skills shrink a little so the paths between them show. Their icons stay, and nothing changes once you zoom in.
+</li>
+<li>Learned ranks show as amber pips, the color of learned skills, and gold now only marks what you can learn.
+</li>
+<li>Existing worlds draw the tree again once. Skills you can still reach stay, and the rest give their points back.
+</li>
 </ul>
 <h2>Fixed</h2>
 <ul>
-<li><code>/kill</code> and the void now kill a player whose Shipbreaker Survivor is ready.</li>
-<li>Milk and other drinks that don't feed no longer trigger skills that work when you eat, such as Stigma of Flesh.</li>
+<li>Hammers, paxels, excavators, mattocks, saws, sickles and shears from Silent Gear now get Mining Speed and Tool Preservation. The tooltip already listed these bonuses on most of them, but they had no effect.
+</li>
+<li>Spears, tridents and maces from Silent Gear count as heavy weapons, and its bow and crossbow now work with the skills that ask for one.
+</li>
+<li>Hephaestus Tools now show Mining Speed and Tool Preservation in the tooltip. They already had the bonuses. Its sledge hammer and scythe count as heavy weapons.
+</li>
+<li>Shears and other items that had a tree bonus without showing it now list it in the tooltip.
+</li>
+</ul>
+<h2>Coming later</h2>
+<ul>
+<li>Other tree shapes are on the way, for players who liked the old one better.
+</li>
+<li>Choosing which seasonings go on your food will get easier in a later version.
+</li>
+</ul>
+</main>
+<main class="sheet" lang="en" id="changelog-1.20.1" hidden>
+<p align="center"><img src="images/changelog/header-2.1.7.png" alt="Version 2.1.7"></p>
+<p>This is the Forge 1.20.1 release of 2.1.7, with the same content as the NeoForge 1.21.1 one, except for the mods under Fixed. The tree has a seventh sector, the Farmer, for players who farm, breed animals, fish and cook. Food a Farmer cooks can come out with stars of quality and with seasonings that give an effect to whoever eats it. Server owners get an in-game editor for the whole tree, and the tree screen is easier to read.</p>
+<h2>Highlights</h2>
+<ul>
+<li>The Farmer sector: 17 themes, 30 notables and 6 keystones, with 62 new icons.
+</li>
+<li>Cooked food with 1 to 3 stars and up to 3 seasonings, shown in a new food tooltip.
+</li>
+<li>11 seasonings, each with a stronger second rank, and two skills that make seasonings last longer.
+</li>
+<li>A new shape for the tree: each sector climbs through 3 to 5 arcs, and a black hole is the gate to the next arc.
+</li>
+<li>An in-game tree editor: the server owner can change every skill of the tree without touching JSON.
+</li>
+<li>The tree screen shows the way to any skill, and a class list shows how far you are in each class.
+</li>
+</ul>
+<p><img alt="The new shape of the tree, with its arcs" src="images/changelog/tree-shape-2.1.7.png" /></p>
+<h2>The tree editor</h2>
+<p>The server owner can now build and change the tree inside the game. Run <code>/celestialskilltree editor</code>, open the tree with its usual key, and you are in the editor: every skill is visible, nothing costs points, and nothing changes for the players until you press Apply. The first time, it asks whether to start from the tree the world already has or from an empty sky, and a short tour shows where everything is.</p>
+<p align="center"><img src="images/changelog/editor-2.1.7.gif" alt="Selecting a skill, dragging it, creating a new one and giving it +2 hearts in the editor"></p>
+<p>In the clip: click a skill to open its panel, drag it to a new place, right-click empty space to create a skill, give it a ready-made effect, and Apply when you are done.</p>
+<ul>
+<li>Move skills by dragging them (Shift snaps to a grid of 10), join two skills with the link tool, and bend a path by dragging its two handles. A path can also be hidden from players and still count.
+</li>
+<li>Right-click empty space to create an empty skill, a skill that already has an effect, a keystone, a black hole, a starting node or a new class, linked to the nearest skill.
+</li>
+<li>Select many skills with Ctrl+click, a box drag or Ctrl+A, then move them together or change them all at once from the right-click menu. Ctrl+C and Ctrl+V copy and paste them, also as a mirror that counts as the same skill as the original.
+</li>
+<li>The panel on the right reads like sentences: name and description, kind, cost and levels, icon, class, what the skill does and its rules. Any skill can use any frame, in any color, at half to three times its size.
+</li>
+<li>Adding an effect starts with ready-made ones such as "+2 hearts", "+10% speed" or "more chance of food with a star". Every list can be searched and says what each option does in one line, and attributes are grouped into defense, attack, work and movement.
+</li>
+<li>Rules say what a skill needs, which skills it excludes, when it shows up and how it looks, each picked from a list and shown as a sentence.
+</li>
+<li>"Player tooltip" shows the skill as players will see it, and "Mark as bought" lets you try a build without spending points.
+</li>
+<li>Ctrl+Z and Ctrl+Y undo and redo. Apply checks the whole tree first: if something is wrong, nothing is saved and a report lists the problems, some with a button that fixes them. Players get their points back for skills that left, and the last 10 trees are kept in <code>config/celestialskilltree/tree_backups/</code>.
+</li>
+<li>Images and loose texts can sit behind the skills, and "Open the tree here" chooses where the tree opens for players. F1 lists every shortcut, and only one person edits at a time.
+</li>
+</ul>
+<p><img alt="The skill panel of the editor" src="images/changelog/editor-2.1.7.png" /></p>
+<p><img alt="Ready-made effects and the list of rules" src="images/changelog/editor-menus-2.1.7.png" /></p>
+<p>The tree you apply is saved in <code>config/celestialskilltree/tree/</code>, like a quest book in a quest mod. New worlds use it, a modpack ships it by copying that folder, and older worlds switch to it with <code>/celestialskilltree tree use_default</code>. <code>/celestialskilltree tree reset</code> removes it, and each world draws its own tree again.</p>
+<h2>The tree screen</h2>
+<ul>
+<li>Point the mouse at a skill you don't have yet, and the cheapest way to it from the skills you own lights up in gold. Shift+click marks that whole way at once. The same hover draws white lines to the skills it unlocks next.
+</li>
+<li>Without hovering, the lines tell you where you can go: amber for what you already learned, gold from your skills to a skill you can learn right now, dark for everything else.
+</li>
+<li>A locked skill's tooltip says what is missing, such as "Learn Bastion first" or "Spend 10 points in Guardian first".
+</li>
+<li>A new button on the left opens a list of the classes, each with a bar of how many of its skills you learned. Click a class to fly there.
+</li>
+<li>The help (H) explains every color, mark and line on the tree.
+</li>
+</ul>
+<p><img alt="The gold way to a locked keystone" src="images/changelog/tree-paths-2.1.7.png" /></p>
+<p><img alt="The class list" src="images/changelog/class-list-2.1.7.png" /></p>
+<h2>The Farmer</h2>
+<p>The seventh sector is for players who farm, breed animals, fish and cook. Its skills make crops drop more and grow around you when you harvest, give experience for harvesting, breeding, fishing and cooking, and give twins when you breed animals. A harvest also counts when a mod such as Harvest with Ease, RightClickHarvest or Quark picks a ripe crop with a right click and replants it, or when the crop picks itself, like Farmer's Delight tomatoes and Farm &amp; Charm strawberries. A slice of cake or pie eaten from the block counts as a meal.</p>
+<p><img alt="Farmer themes and keystones" src="images/changelog/colonist-2.1.7.png" /></p>
+<ul>
+<li>Themes: Bountiful Fields, Quickening Hands, Sun and Soil and Orchard Keeper for the fields; Herd Keeper, Animal Bond, Stable Hand and Shepherd's Crook for the herd; Patient Line, Deep Waters, Sea Bounty and Rod and Reel for fishing; Home Cook, Spice Rack, Well Fed, Baker's Oven and Field Rations for the kitchen.
+</li>
+<li>Keystones:
+<ul>
+<li>Grand Chef: food you cook gets stars much more often and takes one more seasoning, but you deal 10% less damage.
+</li>
+<li>Everbloom: every harvest grows the crops within 5 blocks, but you attack 10% slower.
+</li>
+<li>Herd Lord: animals you breed have a 25% chance of twins, but you move 5% slower.
+</li>
+<li>Land Bound and Sea Bound exclude each other: one favours harvests, the other fishing, and each makes the other activity worse.
+</li>
+<li>Fertile Core is the sector's black hole.
+</li>
+</ul>
+</li>
+</ul>
+<h3>Food with stars</h3>
+<p>Food a Farmer takes out of a crafting table, furnace, smoker or another mod's cooking station can come out Homemade (1 star), Well-made (2) or Masterwork (3). The Culinary Quality stat sets the chance of the first star, and each further star has half the previous chance. The stars stay on the item, so anyone can eat it; food bought from villagers comes out plain.</p>
+<p><img alt="Food with one, two and three stars" src="images/changelog/food-2.1.7.png" /></p>
+<h3>Seasonings</h3>
+<p>Each seasoning skill adds its effect to the food you cook, up to 2 per dish (3 with Grand Chef). Stars make seasonings last longer: 1.5 times at 2 stars, twice at 3.</p>
+<p><img alt="The eleven seasonings" src="images/changelog/seasonings-2.1.7.png" /></p>
+<table>
+<thead>
+<tr><th>Seasoning</th><th>Effect</th><th>Food</th></tr>
+</thead>
+<tbody>
+<tr><td>Spicy</td><td>Strength I, 30s</td><td>any</td></tr>
+<tr><td>Comforting</td><td>Regeneration I, 10s</td><td>any</td></tr>
+<tr><td>Hearty</td><td>Absorption I, 30s</td><td>any</td></tr>
+<tr><td>Warming</td><td>Fire Resistance, 30s</td><td>any</td></tr>
+<tr><td>Nourishing</td><td>Nourishment, 60s (Farmer's Delight)</td><td>any</td></tr>
+<tr><td>Refreshing</td><td>Water Breathing, 30s</td><td>cooked fish</td></tr>
+<tr><td>Light</td><td>Speed I, 45s</td><td>fruit, vegetables and berries</td></tr>
+<tr><td>Sweet</td><td>Haste I, 30s</td><td>cookies, pies, candy and honey</td></tr>
+<tr><td>Bright</td><td>Night Vision, 60s</td><td>carrots and golden food</td></tr>
+<tr><td>Smoked</td><td>Resistance I, 20s</td><td>cooked meat</td></tr>
+<tr><td>Feathered</td><td>Slow Falling, 15s</td><td>chicken, eggs and pumpkin pie</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Every seasoning skill has a second rank. At rank 2 an effect with levels goes up one level and lasts two thirds as long (Spicy goes from Strength I for 30s to Strength II for 20s); effects without levels last twice as long. The tooltip shows both ranks.
+</li>
+<li>Seasoning Duration, a new stat, makes the seasonings in your food last longer. Slow Simmer gives 15% per rank (3 ranks) and Preserves 25%, so with both, Strength II from Spicy lasts 34s.
+</li>
+<li>Food follows the modpack like the rest of the tree. The extra health from stars grows with the eater's survival attunement, and seasonings grow like hidden skill powers: they last up to 1.5 times as long, Strength gains levels with the eater's damage and Absorption with their survival, up to level 10. The tooltip keeps the base numbers.
+</li>
+<li>The food tooltip shows the stars and a small icon per seasoning. Hold Shift for the extra health and hunger and each seasoning's effect and time, or turn on <code>detailedTooltips</code> in the client config.
+</li>
+</ul>
+<h3>With other mods</h3>
+<ul>
+<li>Starcatcher replaces Patient Wait with Steady Line and Patient Angler.
+</li>
+<li>Stardew Fishing replaces Patient Wait with Reel Master, which gives more experience per catch for the minigame.
+</li>
+<li>Aquaculture replaces Tide Reader with Aquaculturist, which gives luck while holding a fishing rod.
+</li>
+<li>Mystical Agriculture adds Essence Harvest.
+</li>
+<li>Farmer's Delight replaces Steady Hand with Pot Master and adds the Nourishing seasoning.
+</li>
+<li>Spice of Life: Carrot Edition replaces Full Belly with Varied Palate.
+</li>
+<li>With Quality Food, the Farmer leaves food quality to Quality Food: its cooking quality skills give luck instead, Grand Chef becomes Lucky Chef, and seasonings still go on the food.
+</li>
+</ul>
+<h2>New</h2>
+<ul>
+<li>New stats: Culinary Quality, Twins, Seasoning Slots and Seasoning Duration.
+</li>
+<li>A <code>colonist</code> section in the server config: <code>qualityStep</code>, and <code>heal</code>, <code>food</code> and <code>seasoningDuration</code> for each number of stars.
+</li>
+<li>Strong minor skills. Notables that only raise a stat are now strong minors: a gold square with the same numbers and price, placed along the arcs. The purple notable is kept for skills that change how you play.
+</li>
+<li>A smaller tree per world: <code>/celestialskilltree tree rings &lt;4-6&gt;</code> sets how many orbits each sector has (the inner ring counts), and <code>/celestialskilltree tree size &lt;skills&gt;</code> sets the most skills per sector. The server config has a default for both (<code>tree.rings</code> and <code>tree.sizePerSector</code>, 0 means no limit). A size keeps the orbits and makes them shorter, so every orbit still closes; a sector drops an orbit only when even the shortest ones do not fit. Strong minors leave first, starting with those that repeat a stat, then notables of themes that still have another one. Black holes, keystones and the last notable of each theme stay when they fit, and the command lists what left. <code>reset</code> goes back to the config, and players get their points back for skills that left.
+</li>
+<li>A chat message when a new tree gives points back: "The skill tree changed: N point(s) came back to you".
+</li>
+<li>For datapacks: a file at the same path with <code>"disabled": true</code> switches off a class, theme or keystone that another pack (or the mod) adds.
+</li>
+<li>For datapacks: <code>data/celestialskilltree/skill_layout/main.json</code> places skills by hand, with pinned positions, extra paths, removed paths and loose skills, applied on top of the drawn tree. A pin for a skill not in the tree is ignored with a warning.
+</li>
+<li>For datapacks: <code>"tier"</code> (1 to 3) on a notable chooses its arc, <code>"kind"</code> (<code>notable</code> or <code>major</code>) overrides the strong minor detection, and a class may add a <code>"gate"</code> block (name, icon, effects) for the gates the tree adds.
+</li>
+<li>For datapacks: the <code>seasoning</code> effect, the <code>on_harvest</code>, <code>on_fish</code>, <code>on_breed</code> and <code>on_cook</code> triggers, the <code>grow_area</code> and <code>grant_experience</code> actions, the <code>food_level_at_least</code> condition, and <code>unless_mod</code>, which removes a theme, skill or entry when any of the listed mods is installed.
+</li>
+</ul>
+<h2>Changed</h2>
+<ul>
+<li>The generated tree has a new shape. The hubs sit close to the middle, inside a short inner ring that joins every sector and has no gate. Each sector then climbs through 3 to 5 arcs, bridged to the next sector on every arc, and every sector has the same number of arcs of the same length, so the tree is round. Between two arcs there is one gate: a black hole just above the arc, between two notables with two minors between them. Learn one or both before the gate, because the one you leave behind is sealed. Each theme with a notable gets a moon, a short branch that ends in that notable and always grows outward. Keystones sit in rows past the last arc, and each sector has at most one portal, on its middle arc.
+</li>
+</ul>
+<p><img alt="A black hole gate between two arcs" src="images/changelog/gate-2.1.7.png" /></p>
+<ul>
+<li>Two notables or strong minors always have at least two minors between them. Arcs grow to fit every notable, so a sector can hold up to 170 skills (<code>nodes_per_class</code> and a class's <code>nodes</code> go up to 170).
+</li>
+<li>With an odd number of sectors, one sector has no portal instead of two and reaches the others through its bridges.
+</li>
+<li>A sector needs one gate per climb but has one black hole of its own, so the tree adds the others. They only boost their neighbours, unless the class gives them effects with a <code>"gate"</code> block.
+</li>
+<li>A black hole seals and boosts only its neighbours on the arc, never the stair above it. A black hole without arc links, as in a hand-made tree from a datapack, keeps the old rule.
+</li>
+<li>The Angler and Essence Tender themes moved from the Artificer to the Farmer.
+</li>
+<li>The arrows between two linked portals show when you select either portal, learned or not.
+</li>
+<li>When a world draws its tree again, the sides of a gate stay notables, and old skills saved there or next to them move instead.
+</li>
+<li>A route you click never crosses a black hole from one side to the other, since that side would be sealed.
+</li>
+<li>When the whole tree fits on the screen, the common skills shrink a little so the paths between them show. Their icons stay, and nothing changes once you zoom in.
+</li>
+<li>Learned ranks show as amber pips, the color of learned skills, and gold now only marks what you can learn.
+</li>
+<li>Existing worlds draw the tree again once. Skills you can still reach stay, and the rest give their points back.
+</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+<li>Tetra tools now get Mining Speed and Tool Preservation, and the tooltip shows both. The bonus follows the heads on the tool: a pickaxe head mines stone faster but does nothing for dirt.
+</li>
+<li>A Tetra weapon now counts as light or heavy depending on its parts. Heavy blades, spears, tridents, axes, adzes and hammers are heavy, and Tetra's other blades are light.
+</li>
+<li>Silent Gear tools now get Mining Speed and Tool Preservation. The tooltip already listed these bonuses on most of them, but they had no effect. Swords, katanas and machetes count as light weapons, and axes, spears and tridents as heavy ones.
+</li>
+<li>Sledge hammers, scythes and javelins from Tinkers' Construct count as heavy weapons, and the melting pan gets the mining bonuses.
+</li>
+<li>Bows and crossbows from Tetra, Silent Gear and Tinkers' Construct now work with the skills that ask for a bow or a crossbow.
+</li>
+<li>Shears and other items that had a tree bonus without showing it now list it in the tooltip.
+</li>
+</ul>
+<h2>Coming later</h2>
+<ul>
+<li>Other tree shapes are on the way, for players who liked the old one better.
+</li>
+<li>Choosing which seasonings go on your food will get easier in a later version.
+</li>
 </ul>
 </main>
 <script>
 const apply = {
-  site: value => ["curseforge", "modrinth", "changelog"].forEach(id => { document.getElementById(id).hidden = id !== value; }),
+  site: value => document.querySelectorAll("main.sheet").forEach(sheet => { sheet.hidden = sheet.id !== value; }),
   width: value => { document.body.dataset.width = value; },
   theme: value => { document.documentElement.dataset.theme = value; }
 };
