@@ -36,7 +36,7 @@ Title and description for each picture in `images/gallery`, ready to paste into 
 
 **Title:** Keystones
 
-**Description:** Keystones sit at the tip of each class and change how you play. Each one gives you a big advantage and a drawback to go with it.
+**Description:** Keystones sit at the outer edge of each class and change how you play. Each one gives you a big advantage and a drawback to go with it.
 
 ## 07-black-hole.png
 

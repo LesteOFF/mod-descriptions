@@ -16,7 +16,7 @@ Press **O** to open the chart. Pick a starting star and grow outward: every skil
 
 ![The chart opening on the starting star and zooming out to the whole constellation](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/chart-zoom.gif)
 
-- Up to 100 skills per class, and some have up to 5 ranks
+- About 140 skills per class, and some have up to 5 ranks
 - Skill points come from the XP you already collect
 - Search, filters and a character sheet that adds up every bonus
 
@@ -24,13 +24,13 @@ Press **O** to open the chart. Pick a starting star and grow outward: every skil
 
 ## ![Classes](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-classes.png)
 
-Six classes come with the mod. The **Mage** joins them when Iron's Spells 'n Spellbooks, Ars Nouveau or Malum is installed.
+Seven classes come with the mod. The **Mage** joins them when Iron's Spells 'n Spellbooks, Ars Nouveau or Malum is installed.
 
-![Duelist, Guardian, Arcanist, Marksman, Artificer, Berserker and Mage](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/classes.png)
+![Duelist, Guardian, Arcanist, Marksman, Artificer, Berserker, Farmer and Mage](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/classes.png)
 
 ## ![Strange stars](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/header-stars.png)
 
-**Keystones** sit at the tip of each class and trade a big advantage for a drawback. Juggernaut makes heavy weapons hit harder and keeps you on your feet, but you attack slower. Some keystones come in **exclusive pairs**: take one and the other is locked.
+**Keystones** sit at the outer edge of each class and trade a big advantage for a drawback. Juggernaut makes heavy weapons hit harder and keeps you on your feet, but you attack slower. Some keystones come in **exclusive pairs**: take one and the other is locked.
 
 ![The Juggernaut keystone and its tooltip](https://raw.githubusercontent.com/LesteOFF/mod-descriptions/main/celestial-skill-tree/images/description/keystones.png)
 
