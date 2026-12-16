@@ -33,8 +33,11 @@ Run them from the `scripts` folder. `<mod repo>` is the path to the
 |---|---|
 | `python description_images.py <mod repo>` | Redraws the headers and framed pictures in `images/description` from the mod textures and the screenshots in `<mod repo>/run/screenshots` |
 | `python changelog_images.py <mod repo> <old commit> <old version> <new version>` | Draws `images/changelog`: a version header and old → new comparisons of the node frames and icons. The old textures come from `<old commit>` |
+| `python changelog_images.py screens <mod repo> <version>` | Draws the 2.1.7 pictures: the header, the Farmer, food star and seasoning cards from the mod textures (the bread comes from the Minecraft resources jar in `<mod repo>/build/moddev/artifacts`), and crops of the gallery and visual QA shots in `<mod repo>/extras/run/screenshots` |
+| `python preview_changelog.py <version>` | Puts `pages/changelog-<version>.md` in the Changelog tab of `preview.html`, and `pages/changelog-<version>-1.20.1.md` in the 1.20.1 tab when it exists, with the pictures linked locally so they show before a push |
 | `python banner.py <tree screenshot>` | Dims the shot and lays `images/banner_title.png` over it |
 | `python gallery_images.py <mod repo>` | Replaces `images/gallery` with the ten captures listed in the script, after checking they all exist |
+| `python editor_gif.py <frames folder> <cursor csv> <out.gif> --box L T R B` | Draws the recorded cursor and a gold ring on each click over the editor demo frames, crops them to the box at full size and makes the GIF. The 2.1.7 GIF uses `--box 320 0 1280 720` on `run/media/editor_demo` |
 | `python make_gif.py <frames folder> <out.gif>` | Turns a folder of PNG frames into a GIF of at most 8 MB (800 px wide, 20 fps; it drops to 15 fps, then 640 px, to fit). `--self-test` checks it |
 
 The pictures come from three runs in the mod repository:
@@ -43,6 +46,7 @@ The pictures come from three runs in the mod repository:
 |---|---|
 | `./gradlew runClient -Pgallery -Pqa=tree` | The tree shots `run/screenshots/gallery_*.png` and the banner tree `gallery_banner_tree.png` |
 | `./gradlew runClient -Pmedia -Pshaders` | The world scenes `run/screenshots/media_*.png` and the GIF frames in `run/media/<name>/`, with Iris and Complementary Reimagined (put the shader zip in `run/shaderpacks` and `CLOUD_STYLE_DEFINE=0` in its `.txt` settings file) |
+| `./gradlew runClient -Pmedia -Pqa=editor` | The editor demo frames `run/media/editor_demo/` and the cursor positions `run/media/editor_demo_cursor.csv`; it opens the editor, never applies, and resets the default tree at the end |
 | `./gradlew runClient -Pvisualqa -Pqa=sign,community` | The birth chart and shared constellation shots `run/screenshots/celestialskilltree_qa_ingame_*.png` |
 
 The GIFs in `images/description` are `chart-zoom`, `route-confirm`, `star-shower` and `eclipse-begins`, built from the
